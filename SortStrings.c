@@ -1,5 +1,5 @@
 /*-----------------------------------------
-DS2.c
+DS.c
 Program to perfoem bubble sort on a string.
 
 Raghav
