@@ -1,5 +1,5 @@
 /*
-Function and Structure Example
+Function example
 
 Raghav
 15/9/26
