@@ -15,7 +15,7 @@ void InsertionSort(int *A[20], int N);
 
 int main()
 {
-    int *A;
+    int *A[20];
     int N;
 
     printf("Program to sort an array using insertion sort: \n");
@@ -38,15 +38,15 @@ int main()
 void InputArray(int *A[20], int N)
 {
     for(int i=0; i<N; i++){
-        A[i]=malloc(N * sizeof(int));
-        scanf("%d", &A[i]);
+        A[i]=malloc(1 * sizeof(int));
+        scanf("%d", A[i]);
     }
 }
 
 void PrintArray(int *A[20], int N)
 {
     for(int i=0; i<N; i++){
-        printf("%d ", A[i]);
+        printf("%d ", *A[i]);
     }
     printf("\n");
 }
@@ -55,5 +55,15 @@ void InsertionSort(int *A[20], int N)
 {
     int i, j, key;
 
-    
+    for(i=1; i<N; i++){
+        key=*A[i];
+        j=i-1;
+
+        while(j>=0 && *A[j]>key){
+            *A[j+1]=*A[j];
+            j=j-1;
+        }
+        *A[j+1]=key;
+    }
+
 }
