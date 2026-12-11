@@ -13,6 +13,7 @@ Raghav
 void InputStrings(char *Name[20], int N);
 void PrintStrings(char *Name[20], int N);
 void BubbleSort(char *Name[20], int N);
+void SelectionSort(char *Name[20], int N);
 
 int main()
 {
@@ -31,7 +32,7 @@ int main()
 
 
     printf("The sorted set of strings: \n");
-    BubbleSort(Name, N);
+    SelectionSort(Name, N);
     PrintStrings(Name, N);
 }
 
@@ -57,15 +58,34 @@ void PrintStrings(char *Name[20], int N)
 
 void BubbleSort(char *Name[20], int N)
 {
-    char Temp[100];
+    char *temp;
 
     for(int i=0; i<=N-1; i++){
         for(int j=0; j<N-i-1; j++){
             if(strcmp(Name[j], Name[j+1])>0){
-                strcpy(Temp, Name[j]);
-                strcpy(Name[j], Name[j+1]);
-                strcpy(Name[j+1], Temp);
+               temp=Name[j];
+               Name[j]=Name[j+1];
+               Name[j+1]=temp;
             }
         }
+    }
+}
+
+void SelectionSort(char *Name[20], int N)
+{
+    char *temp;
+    int i, j, min;
+
+    for(i=0; i<N-1; i++){
+        min=i;
+        for(j=i+1; j<N; j++){
+            if (strcmp(Name[min], Name[j])>0){
+                min=j;
+            }
+        }
+
+        temp=Name[i];
+        Name[i]=Name[min];
+        Name[min]=temp;
     }
 }

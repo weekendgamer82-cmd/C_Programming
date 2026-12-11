@@ -13,7 +13,7 @@ typedef struct NodeType{
     int data;
     struct NodeType *Next;
 }LN;
-//This creates out structure for each node, it holds the data type that can be stored and a pointer to the next node.
+//This creates our structure for each node, it holds the data type that can be stored and a pointer to the next node.
 
 LN *Head;
 //This creates a Head pointer of LN type.
@@ -26,6 +26,7 @@ int DeleteData(int val);
 int SearchData(LN *Head, int val);
 int CountNodes(LN *Head);
 int MaxNode(LN *Head);
+int DeleteLast();
 
 int main()
 {
@@ -78,6 +79,9 @@ int main()
 	}else if(opt==5){
 		res=MaxNode(Head);
 		printf("The max is %d", res);
+	}else if(opt==6){
+		res=DeleteLast();
+		printf("Element deleted: %d \n", res);
 	}else{
 		printf("Invalid option: \n");
 	}
@@ -127,6 +131,7 @@ void DisplayList(LN *Head)
     printf("NULL\n");
 
 }
+
 int DeleteFirst()
 {
 	LN *Curr;
@@ -148,7 +153,7 @@ int DeleteData(int val)
 	if(Head->data==val){
 		Head=Head->Next;
 		free(Curr);
-		printf("1");
+		return 1;
 	}
 	
 	Prev=Curr;
@@ -213,4 +218,34 @@ int MaxNode(LN *Head){
 	return Max;
 }
 
+int DeleteLast()
+{
+    LN *Curr, *Prev;
+    int data;
 
+    if(Head==NULL){
+        printf("The list is empty: \n");
+        return -1;
+    }
+
+    if(Head->Next==NULL){
+        data=Head->data;
+        free(Head);
+        Head=NULL;
+        return data;
+    }
+
+    Prev=NULL;
+    Curr=Head;
+
+    while(Curr->Next != NULL){
+        Prev=Curr;
+        Curr=Curr->Next;
+    }
+
+    Prev->Next=NULL;
+    data=Curr->data;
+    free(Curr);
+
+    return data;
+}
