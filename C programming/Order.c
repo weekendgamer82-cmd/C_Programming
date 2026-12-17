@@ -61,6 +61,8 @@ void InitList(){
 
 void InputList(int Val){
     LISTNODE *Node, *Curr, *Prev;
+    int Temp=0;
+
     Node=(LISTNODE *) malloc(sizeof(LISTNODE));
 
     Node->Data=Val;
@@ -73,8 +75,6 @@ void InputList(int Val){
     }
 
     //Case 2:The incoming node is lesser than the current head move the head.
-    Curr=Head;
-    Prev=NULL;
 
     if(Val<=Head->Data){
         Head=Node;
@@ -86,10 +86,11 @@ void InputList(int Val){
     Curr=Head;
     Prev=NULL;
 
-    while(Curr!=NULL && Curr->Data<Val){
+     while(Curr!=NULL && Curr->Data<Val){
         Prev=Curr;
         Curr=Curr->Next;
     }
+
     Prev->Next=Node;
     Node->Next=Curr;
 }
