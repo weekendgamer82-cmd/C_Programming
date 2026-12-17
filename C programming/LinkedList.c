@@ -6,13 +6,6 @@ Raghav
 1/12/26
 */
 
-/*
-LinkedList.c
-Program to use linked lists.
-
-Raghavendra 
-3/12/26
-----------------------------*/
 #include<stdio.h>
 #include<stdlib.h>
 
@@ -31,6 +24,7 @@ int DeleteData(int Val);
 int SearchData(LN *Head, int Val);
 int CountNodes(LN *Head);
 int MaxNode(LN *Head);
+int DeleteLast();
 
 
 int main()
@@ -50,6 +44,7 @@ int main()
 	printf("5.Search for an element: \n");
 	printf("6.Count the nodes: \n");
 	printf("7.Find the max: \n");
+	printf("8.Delete the last element: \n");
 	
 	
 	
@@ -61,7 +56,7 @@ int main()
 			printf("Insert a number: \n");
 			scanf("%d", &Val);
 			InsertListNode(Val);
-			printf("%d inserted", Val);			
+			printf("%d inserted\n", Val);			
 			break;
 		case 2:
 			printf("The numbers in the list: \n");
@@ -103,6 +98,11 @@ int main()
 			printf("The max is %d", Res);
 			break;
 		case 8:
+			Res=DeleteLast();
+			printf("The number deleted is %d \n", Res);
+			break;
+
+		case 9:
 			printf("Exit program: \n");
 			exit(0);
 			default:
@@ -244,6 +244,25 @@ int MaxNode(LN *Head){
 	}
 	
 	return Max;
+}
+
+//-------------------------------
+int DeleteLast(){
+	LN *Curr, *Prev;
+	int data;
+	
+	Curr=Head;
+	Prev=NULL;
+
+	while(Curr->Next!=NULL){
+		Prev=Curr;
+		Curr=Curr->Next;
+	}
+
+	Prev->Next=NULL;
+	data=Curr->Data;
+	free(Curr);
+	return data;
 }
 
 

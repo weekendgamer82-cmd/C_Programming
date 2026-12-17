@@ -65,7 +65,7 @@ int main()
 			if(Res==1){
 				printf("The queue is empty");
 			}else if(Res==2){
-				printf("The element cannot be found")
+				printf("The element cannot be found");
 			}else{
 				printf("The number deleted is %d", Res);
 			}
