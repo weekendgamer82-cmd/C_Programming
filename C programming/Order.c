@@ -61,7 +61,6 @@ void InitList(){
 
 void InputList(int Val){
     LISTNODE *Node, *Curr, *Prev;
-    int Temp=0;
 
     Node=(LISTNODE *) malloc(sizeof(LISTNODE));
 
@@ -78,7 +77,7 @@ void InputList(int Val){
 
     if(Val<=Head->Data){
         Head=Node;
-        Node->Next=Curr;
+        Node->Next=Head;
         return;
     }
 
